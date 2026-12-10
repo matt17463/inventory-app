@@ -91,6 +91,7 @@ function sameRowValue(pages, labelPattern, valuePattern) {
 
 function parseSsActivewear(pages) {
   const lines = [];
+  const unparsedRows = [];
   for (const page of pages) {
     const cells = pageCells(page);
     const anchors = cells
@@ -102,15 +103,20 @@ function parseSsActivewear(pages) {
       // page headers/footers from being attached to the first or last item.
       const region = cells.filter((cell) => near(cell.y, anchor.y, 8));
       const continuation = cells.filter((cell) => cell.y < anchor.y - 7 && cell.y >= anchor.y - 16);
-      const sizeCell = nearest(region, anchor, (cell) => cell.x >= 420 && cell.x < 480 && near(cell.y, anchor.y, 8));
+      // Drop-ship warehouse layouts place Size at x≈419.95; main warehouse
+      // layouts place it around x≈437. Both must be accepted.
+      const sizeCell = nearest(region, anchor, (cell) => cell.x >= 410 && cell.x < 480 && near(cell.y, anchor.y, 8));
       const quantityCell = nearest(region, anchor, (cell) => cell.x >= 480 && cell.x < 520 && /^\d+$/.test(cell.str) && near(cell.y, anchor.y, 8));
       const priceCell = nearest(region, anchor, (cell) => cell.x >= 520 && cell.x < 560 && /^\d+[.,]\d{2}$/.test(cell.str) && near(cell.y, anchor.y, 8));
       const totalCell = nearest(region, anchor, (cell) => cell.x >= 560 && /^\d+[.,]\d{2}$/.test(cell.str) && near(cell.y, anchor.y, 8));
       const description = joinedCells([...region, ...continuation].filter((cell) => cell.x >= 70 && cell.x < 335));
-      const color = joinedCells([...region, ...continuation].filter((cell) => cell.x >= 335 && cell.x < 420));
+      const color = joinedCells([...region, ...continuation].filter((cell) => cell.x >= 335 && cell.x < 410));
       const size = clean(sizeCell?.str);
       const quantity = integer(quantityCell?.str);
-      if (!size || quantity <= 0) return;
+      if (!size || quantity <= 0) {
+        unparsedRows.push(`page ${page.pageNumber || 1}, SKU ${anchor.str}`);
+        return;
+      }
 
       lines.push({
         supplier_line_key: anchor.str.replace(/\*$/, ''),
@@ -127,6 +133,11 @@ function parseSsActivewear(pages) {
         source_page: Number(page.pageNumber || 1),
       });
     });
+  }
+
+  // Fail closed rather than silently importing only the first warehouse.
+  if (unparsedRows.length) {
+    throw new Error(`Could not read ${unparsedRows.length} S&S order line(s): ${unparsedRows.slice(0, 5).join('; ')}. No inventory was changed.`);
   }
 
   const headerCells = pages.flatMap(pageCells);

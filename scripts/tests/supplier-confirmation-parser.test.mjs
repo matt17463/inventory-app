@@ -322,6 +322,44 @@ test('supplier confirmation matching does not truncate the blank catalog at 5,00
   assert.match(parser, /\.limit\(2\)/);
 });
 
+test('reads S&S warehouse and dropship pages with varying size-column positions', () => {
+  const header = [
+    { x: 100, y: 760, str: 'S&S Activewear' },
+    { x: 340, y: 750, str: 'Order Confirmation: 78612761' },
+  ];
+  const row = (sku, sizeX, size, price) => [
+    { x: 32, y: 568, str: sku },
+    { x: 84, y: 568, str: 'Independent Trading Co. - Youth Hoodie - SS4001Y' },
+    { x: 375, y: 568, str: 'Storm Blue' },
+    { x: sizeX, y: 568, str: size },
+    { x: 494, y: 568, str: '1' },
+    { x: 530, y: 568, str: price },
+    { x: 570, y: 568, str: price },
+  ];
+  const pages = [
+    { pageNumber: 1, cells: [...header, ...row('20176067', 437.08, '2XL', '16.92')] },
+    { pageNumber: 2, cells: [] },
+    { pageNumber: 3, cells: [...header, ...row('32076073*', 419.95, 'S', '10.66')] },
+    { pageNumber: 4, cells: [] },
+    { pageNumber: 5, cells: [...header, ...row('08438132*', 419.95, 'XS', '9.11')] },
+    { pageNumber: 6, cells: [] },
+  ];
+  const result = parseSupplierConfirmationPages(pages);
+  assert.equal(result.order_number, '78612761');
+  assert.equal(result.total_lines, 3);
+  assert.equal(result.total_units, 3);
+  assert.deepEqual(result.lines.map((line) => line.source_page), [1, 3, 5]);
+  assert.deepEqual(result.lines.map((line) => line.size), ['2XL', 'S', 'XS']);
+  assert.deepEqual(result.lines.map((line) => line.supplier_sku), ['20176067', '32076073', '08438132']);
+  assert.equal(result.subtotal, 36.69);
+
+  pages[4].cells = [...header, ...row('08438132*', 405, 'XS', '9.11')];
+  assert.throws(
+    () => parseSupplierConfirmationPages(pages),
+    /Could not read 1 S&S order line.*page 5, SKU 08438132/,
+  );
+});
+
 test('parses a representative S&S confirmation row', () => {
   const pages = [{ pageNumber: 1, cells: [
     { x: 100, y: 760, str: 'S&S Activewear' },
