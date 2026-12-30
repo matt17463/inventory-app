@@ -1,3 +1,4 @@
+import Outreach from './Outreach';
 import MarketingFollowUpPlanner from "./MarketingFollowUpPlanner";
 import MarketingBrochureStudio from "./MarketingBrochureStudio";
 import MarketingProspectDiscovery from "./MarketingProspectDiscovery";
@@ -652,6 +653,7 @@ function pricingGuide(p, account, opportunity) {
 }
 export default function MarketingWorkspace() {
   const [params, setParams] = useSearchParams();
+  const [guided,setGuided] = useState(!params.get("opportunity"));
   const [team, setTeam] = useState(null);
   const [importText, setImportText] = useState(""),
     [history, setHistory] = useState([]);
@@ -977,8 +979,10 @@ export default function MarketingWorkspace() {
           : null}
       </Editor>
     ) : null;
+  if(guided && data && !selected) return <Outreach data={data} canWrite={canWrite} reload={load} advanced={()=>setGuided(false)} open={id=>{setGuided(false);select(id)}}/>;
   return (
     <main className="page sc-page-stack growth-workspace" aria-busy={busy}>
+      <button onClick={()=>{select("");setGuided(true)}}>Guided outreach</button>
       <section className="sc-page-header-card">
         <div>
           <p className="sc-kicker">Relationships → launch → repeat business</p>
