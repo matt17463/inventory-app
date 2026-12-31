@@ -182,6 +182,7 @@ export default function WorkHub(){
     <Link to="/marketing"><strong>Prospect / customer</strong><span>Develop the lead, quote and approve artwork</span></Link>
     <Link to="/team-stores"><strong>School or group order</strong><span>Recurring Woo store or QuickBooks invoice request</span></Link>
     <Link to="/client-orders"><strong>Client order form</strong><span>Review one-time orders and prepare invoices</span></Link>
+    <a href="/print-cut-studio.html" target="_blank" rel="noopener noreferrer"><strong>Print &amp; Cut Studio</strong><span>Prepare offline PDF and PLT drafts and check registration. No device output.</span></a>
     <Link to="/dtf-studio"><strong>DTF Prep Studio</strong><span>Live Source / Proof, background cleanup, halftones and R2 artwork handoff</span></Link>
    </div>
   </section>
