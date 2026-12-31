@@ -2,8 +2,30 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#173345;font:15px system-ui}header{background:#122e41;color:white;display:flex;align-items:center;justify-content:space-between;padding:20px 4%}h1{margin:0;font-size:23px;letter-spacing:-.7px}small{color:#8ce0d8;letter-spacing:1.6px;font-weight:bold;font-size:11px}main{display:grid;grid-template-columns:325px 1fr;gap:20px;margin:22px auto;width:94%;max-width:1350px}aside,article{background:white;border-radius:14px;padding:20px;box-shadow:0 2px 8px #1232}aside{align-self:start}label{display:block;font-size:13px;font-weight:600;margin:9px 0}input,select,button{width:100%;border:1px solid #c7d4dc;border-radius:7px;background:white;padding:9px;color:inherit;font:inherit;margin-top:5px}input[type=checkbox]{width:auto;accent-color:#047872}button{cursor:pointer;background:#076d69;color:white;font-weight:600;border:0}button:hover{background:#065854}button:disabled{opacity:.45;cursor:default}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}h2{font-size:16px;margin:0 0 8px}p{font-size:13px;line-height:1.48;color:#4c6270}#notice{padding:12px;background:#fff3da;color:#784311;border-radius:7px}#stage{background:radial-gradient(#cbd9df 1px,transparent 1px) 0 0/16px 16px,#e9f0f3;border-radius:10px;padding:20px}canvas{width:100%;height:52vh;display:block}#stats{font-size:15px;font-weight:600;margin:12px 0}article{min-width:0}summary{cursor:pointer;font-size:14px;font-weight:600}hr{border:0;border-top:1px solid #dae4e8;margin:18px 0}#error{color:#ab2031;font-weight:600}input[type=range]{padding:0;accent-color:#067973} @media(max-width:760px){main{grid-template-columns:1fr}canvas{height:40vh}}
 </style>
-<header><h1>Print &amp; Cut Studio</h1><small>OFFLINE • 0.2</small></header>
-<main><aside><h2>01 &nbsp; Job</h2><select aria-label="Job" id="mode"><option value="new">Create a sheet</option><option value="load">Inspect a PLT file</option></select>
+<header><h1>Print &amp; Cut Studio</h1><small>FILE ONLY • 0.3</small></header>
+<nav style="max-width:1350px;width:94%;margin:18px auto 0"><label>Output device<select id="route"><option value="bn">Roland BN2-30 · VersaWorks print and cut</option><option value="mh">MH200 / MH300 · Separate PDF and PLT</option></select></label></nav>
+<main id="bn">
+<aside>
+<h2>01 &nbsp; Import artwork</h2>
+<label>PNG or JPEG<input id="bnFile" type="file" accept="image/png,image/jpeg"></label>
+<p>Use a transparent PNG for a custom shape. Opaque files keep their background.</p><hr>
+<h2>02 &nbsp; Set the cutline</h2>
+<label>Shape<select id="bnShape"><option value="auto">Automatic</option><option value="trace">Trace transparency</option><option value="rect">Rectangle</option><option value="oval">Ellipse</option></select></label>
+<div class="pair"><label>Art width · in<input id="bnWidth" type="number" value="3" min=".1" max="29" step=".01"></label><label>Border · mm<input id="bnGap" type="number" value="1.5" min="0" max="10" step=".1"></label></div>
+<label><input id="bnHoles" type="checkbox"> Cut interior holes</label>
+<p>Width applies to artwork after transparent padding is removed. The border adds unprinted space outside the artwork. A zero border cuts at the edge. An ellipse can cut into the corners.</p>
+<hr><h2>03 &nbsp; Arrange copies</h2>
+<div class="pair"><label>Across<input type="number" id="bnCols" value="1" min="1" max="100"></label><label>Down<input type="number" id="bnRows" value="1" min="1" max="100"></label></div>
+<label>Gap between cutlines · mm<input type="number" id="bnSpace" min="0.5" max="100" value="3" step=".5"></label>
+</aside>
+<article><h2>VersaWorks preview</h2><p id="bnStats">Select artwork to generate cutlines.</p>
+<div style="background:#e8eff3;padding:15px;border-radius:9px"><canvas id="bnCanvas" aria-label="Artwork and magenta cut paths"></canvas></div>
+<label><input type="checkbox" id="bnShow" checked> Show CutContour overlay</label>
+<p id="bnWarn" role="status" style="color:#823622"></p>
+<button id="bnPdf" disabled>Download VersaWorks PDF</button>
+<p>Each magenta outline is a separate cut. Check disconnected letters and islands before exporting. The overlay switch only changes the preview.</p>
+<p>Import the PDF into VersaWorks for the BN2-30 at 100% scale. Confirm the cut path indicator and preview before choosing Print &amp; Cut. If the pink lines appear as printable ink, stop and check spot color recognition. No job is sent from here.</p>
+<details><summary>File details</summary><p>Single page, 3 mm outer margin. RGB artwork flattened on white at original cropped resolution. CutContour is a 0.25 pt vector spot stroke. No MH marks, QR ticket or PLT required. Confirm the page fits your loaded media and printable area.</p></details></article></main><main id="mh"><aside><h2>01 &nbsp; Job</h2><select aria-label="Job" id="mode"><option value="new">Create a sheet</option><option value="load">Inspect a PLT file</option></select>
 <label id="loadBox">TC25 · QR off<input type=file id=plt accept=".plt"></label>
 <section id=builder hidden><label>Artwork<input type=file id=art accept="image/png,image/jpeg"></label>
 <label>Contour<select id=shape><option value=rect>Rectangle</option><option value=oval>Ellipse</option><option value=trace>Trace PNG transparency</option><option value=arrow>Calibration arrow</option></select></label>
@@ -12970,4 +12992,157 @@ $('cal').onclick=()=>{
 }
 
 profile();refresh()
+
+function bnPaths(mask,width,height,w,h,border,kind,holes){
+ let W=w+2*border,H=h+2*border
+ if(kind==='rect')return [[[0,0],[W,0],[W,H],[0,H],[0,0]]]
+ if(kind==='oval'){
+  let n=Math.max(100,Math.ceil(Math.PI*Math.sqrt(Math.max(W,H)/.12)))
+  let p=Array.from({length:n},(_,i)=>[W*(1+Math.cos(i*2*Math.PI/n))/2,H*(1+Math.sin(i*2*Math.PI/n))/2]);p.push(p[0]);return [p]
+ }
+ // Euclidean expansion. First compute distance to ink in each column, then expand each row.
+ const dx=w/width,dy=h/height,px=Math.ceil(border/dx),py=Math.ceil(border/dy),a=width+2*px,b=height+2*py
+ check(a*b<=16000000,'Border too large at this resolution.')
+ const pixels=new Uint8Array(a*b*4),d=new Int32Array(a*b)
+ for(let x=0;x<width;x++){
+  let last=-b*2
+  for(let y=0;y<b;y++){
+   if(y>=py&&y<height+py&&mask[((y-py)*width+x)*4+3]>=128)last=y
+   d[y*a+x+px]=y-last
+  }
+  last=b*3
+  for(let y=b-1;y>=0;y--){
+   let i=y*a+x+px
+   if(!d[i])last=y
+   d[i]=Math.min(d[i],last-y)
+  }
+ }
+ for(let y=0;y<b;y++){
+  let row=new Int32Array(a+1)
+  for(let x=px;x<px+width;x++){
+   let v=d[y*a+x]*dy
+   if(v>border)continue
+   let r=Math.floor(Math.sqrt(Math.max(0,border*border-v*v))/dx+1e-7)
+   row[Math.max(0,x-r)]++;row[Math.min(a,x+r+1)]--
+  }
+  for(let i=0,x=0;x<a;x++)if((i+=row[x])>0)pixels[(y*a+x)*4+3]=255
+ }
+ // Bridge diagonal contacts so the outline always has a continuous edge.
+ for(let y=1;y<b;y++)for(let x=1;x<a;x++){
+  let k=(y*a+x)*4+3,j=k-a*4
+  if(pixels[j-4]&&pixels[k]&&!pixels[j]&&!pixels[k-4])pixels[j]=255
+  if(pixels[j]&&pixels[k-4]&&!pixels[j-4]&&!pixels[k])pixels[j-4]=255
+ }
+ return trace(pixels,a,b,a*dx,b*dy,holes).map(p=>p.map(([x,y])=>[x+border-px*dx,y+border-py*dy]))
+}
+function bnLayout(w,h,border,cols,rows,space,paths){
+ check([w,h,border,cols,rows,space].every(Number.isFinite)&&w>=2.54&&h>0&&border>=0&&border<=10&&space>=.5&&space<=100&&[cols,rows].every(n=>Number.isInteger(n)&&n>0&&n<=100)&&cols*rows<=500,'Check width, border, spacing and counts. Maximum 500 copies.')
+ let W=w+2*border,H=h+2*border,pw=6+W*cols+space*(cols-1),ph=6+H*rows+space*(rows-1)
+ check(pw<=762&&ph<=5000,'Page exceeds 30 inches wide or 5 meters long. Reduce size or copies.')
+ check(paths.length&&paths.reduce((n,p)=>n+p.length,0)*cols*rows<=350000,'Reduce copies or simplify the artwork.')
+ let tiles=[]
+ for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)tiles.push([3+c*(W+space),3+r*(H+space)])
+ return {w,h,border,paths,tiles,pw,ph}
+}
+function bnExport({w,h,border,paths,tiles,pw,ph},jpeg,iw,ih){
+ const pt=n=>(n*72/25.4).toFixed(5)
+ let stream=''
+ for(let [x,y] of tiles)stream+='q '+[pt(w),0,0,pt(h),pt(x+border),pt(ph-y-border-h)].join(' ')+' cm /Art Do Q\n'
+ stream+='q /CutContour CS 1 SCN 0.25 w 1 j 1 J\n'
+ for(let [x,y] of tiles)for(let p of paths){
+  for(let i=0;i<p.length-1;i++)stream+=pt(x+p[i][0])+' '+pt(ph-y-p[i][1])+(i?' l\n':' m\n')
+  stream+='h S\n'
+ }
+ stream+='Q\n'
+ const objects=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Count 1 /Kids [3 0 R] >>',
+ '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+pt(pw)+' '+pt(ph)+'] /Resources << /ColorSpace << /CutContour [/Separation /CutContour /DeviceCMYK 6 0 R] >> /XObject << /Art 5 0 R >> >> /Contents 4 0 R >>',
+ '<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream',
+ '<< /Type /XObject /Subtype /Image /Width '+iw+' /Height '+ih+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+' >>\nstream\n'+jpeg+'\nendstream',
+ '<< /FunctionType 2 /Domain [0 1] /C0 [0 0 0 0] /C1 [0 1 0 0] /N 1 >>']
+ let s='%PDF-1.4\n',xref='xref\n0 7\n0000000000 65535 f \n'
+ objects.forEach((o,i)=>{xref+=String(s.length).padStart(10,'0')+' 00000 n \n';s+=(i+1)+' 0 obj\n'+o+'\nendobj\n'})
+ let data=s+xref+'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n'+s.length+'\n%%EOF\n'
+ let array=new Uint8Array(data.length)
+ for(let i=0;i<data.length;i++)array[i]=data.charCodeAt(i)
+ return array
+}
+function initRoland(){
+ const bn=$('bn'),mh=$('mh'),canvas=$('bnCanvas'),warn=$('bnWarn'),save=$('bnPdf')
+ let art,layout,serial=0,name,alpha,cache
+ function route(){
+  let active=$('route').value==='bn'
+  bn.style.display=active?'grid':'none';mh.style.display=active?'none':'grid'
+  if(active)paint();else draw()
+ }
+ function paint(){
+  if(bn.style.display==='none')return
+  let ctx=canvas.getContext('2d'),cw=canvas.width=Math.max(1,2*canvas.clientWidth),ch=canvas.height=Math.max(1,2*canvas.clientHeight)
+  if(!layout){ctx.fillStyle='#415e6c';ctx.textAlign='center';ctx.font='28px system-ui';ctx.fillText('Choose a PNG or JPEG',cw/2,ch/2);return}
+  let {w,h,border,paths,tiles,pw,ph}=layout,s=Math.min(cw/pw,ch/ph)
+  ctx.translate((cw-pw*s)/2,(ch-ph*s)/2);ctx.scale(s,s);ctx.fillStyle='#fff';ctx.fillRect(0,0,pw,ph)
+  ctx.strokeStyle='#f00091';ctx.lineWidth=3/s;ctx.lineJoin='round'
+  for(let [x,y] of tiles){
+   ctx.drawImage(art,x+border,y+border,w,h)
+   if($('bnShow').checked)for(let p of paths){ctx.beginPath();for(let [u,v] of p)ctx.lineTo(x+u,y+v);ctx.closePath();ctx.stroke()}
+  }
+ }
+ function update(){
+  save.disabled=true;layout=null;warn.textContent='';$('bnStats').textContent='Select artwork to generate cutlines.'
+  if(art)try{
+   let w=val('bnWidth')*25.4,h=w*art.height/art.width,b=val('bnGap'),kind=$('bnShape').value,holes=$('bnHoles').checked
+   if(kind==='auto')kind=alpha?'trace':'rect'
+   $('bnHoles').disabled=kind!=='trace'
+   check(kind!=='trace'||alpha,'No transparent shape found. Select Rectangle or use a transparent PNG.')
+   let args=[w,h,b,val('bnCols'),val('bnRows'),val('bnSpace')]
+   bnLayout(...args,[[0]])
+   let key=[kind,w,b,holes].join('/')
+   if(cache?.key!==key){
+    let pixels=kind==='trace'?art.getContext('2d').getImageData(0,0,art.width,art.height).data:null
+    cache={key,paths:bnPaths(pixels,art.width,art.height,w,h,b,kind,holes)}
+   }
+   layout=bnLayout(...args,cache.paths)
+   let {tiles,paths,pw,ph}=layout,dpi=Math.round(art.width/val('bnWidth'))
+   $('bnStats').textContent=({trace:'Traced outline',rect:'Rectangle',oval:'Ellipse'})[kind]+' · '+tiles.length+' copies · '+paths.length*tiles.length+' cut paths · '+dpi+' dpi · '+pw.toFixed(1)+' × '+ph.toFixed(1)+' mm page'
+   warn.textContent=[paths.length>1?paths.length+' separate cuts per copy. Review islands and holes.':'',dpi<150?'Low resolution at this size.':'',pw>700?'Check printable width against the loaded roll.':''].filter(Boolean).join(' ')
+   save.disabled=false
+  }catch(e){warn.textContent=e.message}
+  paint()
+ }
+ $('bnFile').onchange=async()=>{
+  let token=++serial,file=$('bnFile').files[0];art=cache=null;update()
+  if(!file)return
+  try{
+   check(['image/png','image/jpeg'].includes(file.type)&&file.size<=35000000,'Select a PNG or JPEG up to 35 MB.')
+   let img=await createImageBitmap(file)
+   try{
+    if(token!==serial)return
+    let W=img.width,H=img.height
+    check(W*H<=25000000&&Math.max(W,H)<=10000,'Use an image up to 25 megapixels and 10,000 pixels per side.')
+    let c=document.createElement('canvas');c.width=W;c.height=H
+    let ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(img,0,0)
+    let d=ctx.getImageData(0,0,W,H).data,x0=W,y0=H,x1=-1,y1=-1,n=0
+    for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(d[4*(y*W+x)+3]>=128){n++;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
+    check(n,'No artwork above 50% opacity.')
+    c.width=x1-x0+1;c.height=y1-y0+1;ctx.drawImage(img,-x0,-y0)
+    alpha=n<c.width*c.height;art=c;name=file.name.replace(/\.[^.]+$/,'').replace(/[^\w-]+/g,'_').slice(0,70)||'Artwork'
+    $('bnShape').value='auto';$('bnShow').checked=true;update()
+   }finally{img.close()}
+  }catch(e){if(token===serial)warn.textContent=e.message}
+ }
+ for(let id of ['bnWidth','bnGap','bnShape','bnHoles','bnCols','bnRows','bnSpace'])$(id).oninput=update
+ $('bnShow').onchange=paint;$('route').onchange=route
+ save.onclick=()=>{
+  if(!art||!layout)return
+  try{
+   let c=document.createElement('canvas');c.width=art.width;c.height=art.height
+   let ctx=c.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(art,0,0)
+   let jpeg=atob(c.toDataURL('image/jpeg',.99).split(',')[1])
+   let data=bnExport(layout,jpeg,c.width,c.height)
+   let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([data],{type:'application/pdf'}));link.download=name+'-BN2-CutContour.pdf';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  }catch(e){warn.textContent='PDF export failed. '+e.message}
+ }
+ window.onresize=route;route()
+}
+initRoland()
+
 </script></html>
