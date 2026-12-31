@@ -40,3 +40,25 @@ test('paired draft validation and simulated transfer',async()=>{
 test('missing marks fail closed',()=>{
  assert.throws(()=>env.detect(new Uint8Array(420*594*4),420,594,178,265),/Missing/)
 })
+test('Roland spot color PDF contains one closed vector per copy and no MH commands',()=>{
+ const p=env.bnPaths(null,0,0,76.2,50,1.5,'rect',false)
+ const plan=env.bnLayout(76.2,50,1.5,2,3,3,p)
+ const pdf=Buffer.from(env.bnExport(plan,'JPEG',30,20)).toString('latin1')
+ assert.match(pdf,/\/Separation \/CutContour \/DeviceCMYK/)
+ assert.match(pdf,/\/CutContour CS 1 SCN 0\.25 w/)
+ assert.equal(pdf.match(/h S\n/g).length,6)
+ assert.equal(pdf.match(/\/Art Do/g).length,6)
+ assert.doesNotMatch(pdf,/TC25|QR=|%Studio/)
+ assert.equal(pdf.slice(Number(pdf.split('startxref\n')[1].split('\n')[0]),Number(pdf.split('startxref\n')[1].split('\n')[0])+4),'xref')
+ assert.throws(()=>env.bnLayout(76.2,50,1.5,10,1,3,p))
+})
+test('transparency, interior cuts and expanded border',()=>{
+ const mask=new Uint8Array(20*20*4).fill(255)
+ for(let i=6;i<14;i++)for(let j=6;j<14;j++)mask[4*(20*i+j)+3]=0
+ assert.equal(env.bnPaths(mask,20,20,20,20,0,'trace',false).length,1)
+ assert.equal(env.bnPaths(mask,20,20,20,20,0,'trace',true).length,2)
+ const p=env.bnPaths(mask,20,20,20,20,2,'trace',false)[0]
+ assert.equal(Math.max(...p.map(a=>a[0])),24)
+ assert.equal(Math.min(...p.map(a=>a[1])),0)
+ assert.throws(()=>env.bnPaths(new Uint8Array(1600),20,20,20,20,0,'trace',false))
+})
