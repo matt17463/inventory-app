@@ -117,6 +117,7 @@ const MaterialSettings = lazy(() => import('./MaterialSettings'));
 const DeviceProductLibrary = lazy(() => import('./DeviceProductLibrary'));
 const ProductDevelopmentCenter = lazy(() => import('./ProductDevelopmentCenter'));
 const UVStudio = lazy(() => import('./UVStudio'));
+const PrintCutStudio = lazy(() => import('./PrintCutStudio'));
 const LaserReliefStudio = lazy(() => import('./LaserReliefStudio'));
 const MenuManager = lazy(() => import('./MenuManager'));
 const UserManagement = lazy(() => import('./UserManagement'));
@@ -181,6 +182,7 @@ function EmployeeRoutes() {
       <Route path="/product-event-center" element={<ProductDevelopmentCenter />} />
       <Route path="/creative-operations" element={<CreativeOperationsSuite />} />
       <Route path="/uv-studio" element={<UVStudio />} />
+      <Route path="/print-cut-studio" element={<PrintCutStudio />} />
       <Route path="/laser-relief" element={<LaserReliefStudio />} />
       <Route path="/menu-manager" element={<MenuManager />} />
       <Route path="/user-management" element={<UserManagement />} />
