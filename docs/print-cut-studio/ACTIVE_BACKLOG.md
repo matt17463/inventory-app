@@ -1,0 +1,12 @@
+# MH200 replacement active backlog
+- [x] Inspect supplied PDF, VW and PLT locally; establish fixed geometry and parser fixture.
+- [x] Implement initial isolated fixed-frame lab and unit-test observed command subset.
+- [ ] Urgent before VinylMaster access ends: capture matching PDF/PLT asymmetric arrow and exact rectangle; two sheet/mark sizes; a cut-only PLT; mirrored job; multiple-job registration numbering and mark settings; contour/overcut settings, driver/spooler connection and version screenshots (redacted).
+- [ ] Confirm MH200 model, usable width, firmware, connection and known-good physical result; confirm VersaWorks original-size behavior.
+- [ ] Pen-test original matched reference and regenerated candidate; document X/Y error, registration scan, orientation, pen movement, cancellation, and physical print dimensions.
+- [ ] Generalize marker schema and variable frame with at least two independently verified exports; validate commands and park position.
+- [ ] Build cut-only user workflow, closed-path flattening, SVG sanitization and import, PDF/image import, background/alpha trace, offset/bleed, hole selection, smooth/overcut controls, mirroring and nested layouts.
+- [ ] Verify PDF output (including triangle and mirror), clipping, physical dimensions, downloads; run full app test/lint/build on isolated route and all permission checks.
+- [ ] Add approved material settings, certified recipe revision, Artwork Vault, orders, Work Hub and traveler/QA integration; no automatic production release.
+- [ ] Design private local connector with least privilege, confirmed host roles, device allowlist, operator confirmation, idempotent jobs, disconnect/cancel behavior and honest status.
+- [ ] Stage; validate real production process and backups; only then seek operational sign-off and deploy.
