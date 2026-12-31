@@ -1,0 +1,30 @@
+# Print & Cut Studio 0.2
+
+## Decision log · 2026-12-31
+
+Work Hub opens /print-cut-studio.html in a separate tab. The studio runs locally in that tab. Only the two offsets per selected machine persist in browser storage. The private offline build includes test contours. The repository build omits them. Do not add original artwork, serial numbers, job IDs or device paths to this repository.
+
+Use Studio QR tickets only for offline file matching. The separate ticket carries a revision and two CRC32 checksums for accidental mismatch detection. These are not signatures. Machine tickets are disabled. The PLT footer retains QR=0. The output stream is wired solely to an in-memory test receiver. There is no printer queue, live cutter port, network request or automatic dispatch.
+
+## Operator checklist
+
+1. Choose Create a sheet, select the correct profile and upload artwork. Set actual page dimensions in millimeters. Confirm copy count, aspect ratio, orientation and every contour. Transparent tracing can reject ambiguous diagonals. Use clean alpha art. Check holes and path order individually.
+2. Keep offsets at zero until verified. Use Calibration worksheet to generate a 210 × 297 mm sheet with six 50 × 30 mm arrows. It replaces current artwork. A four-corner L layout uses experimental 10 × 1 mm arms with 16 mm page inset. There is at least 15 mm between mark arms and content. Treat the 40 units/mm scale and lower-right orientation as assumptions for new jobs.
+3. Save PDF, PLT, report and optional ticket from one unchanged revision. PDF is a white-flattened RGB JPEG inside PDF 1.4. No spot channels, vector artwork or native .vw editing. Keep all drafts out of hot folders. A PLT contains real movement instructions.
+4. Select the pair together in Verify. Read the ticket image or paste its text to include a check of PDF contents. Test transfer in memory never opens hardware.
+5. Inspect an upright full-page scan with the same dimensions to estimate corner spans. Do not use a cropped, skewed or rescaled photo. Detection does not measure blade position. For consistent measured cut displacement only, enter left/up as positive, right/down as negative. Preview correction subtracts that displacement. Save only after verifying the result. Restore offsets to zero to roll back. Separate file origins or browsers may have separate storage.
+
+## Evidence and release backlog · 2026-12-31
+
+- Run node --test tests/printCutStudio.test.mjs. Four tests passed on the isolated source. The full application build and installed browsers are pending.
+- Local validation reproduced 1, 12 and 160 reference paths after trimming line endings. A synthetic A4 PDF rendered through Poppler at 1,188 pixels high. Four marks found with maximum span difference 0.47 mm rounded up. This measures rasterization and detection only. A QR image decoded to the same ticket. Transfer tests covered cancellation, mismatched ticket, write error and successful byte comparison.
+- Obtain the same small asymmetric object exported from unchanged settings as PDF and PLT, separately with and without QR, plus the matching .Cut where available. Confirm actual device model, orientation, registration dimensions, margins and footer. Do not infer machine QR behavior from a PDF carrying a QR and a different QR=0 PLT.
+- Compare the draft in a separately approved isolated VersaWorks environment at actual size, no scaling or rotation. Check the page box, raster color, registration and intended media against known-good PDF and .vw references. Do not use a live auto-processing queue.
+- Physical tests and actual USB or serial communication require separate authorization. Confirm the vendor interface, transport settings, stop behavior, frame rotation and supported commands for each physical model before adding a device adapter. Keep production disabled through a measured pen test and repeatability check. Validate ordinary cut-only and mirrored jobs independently.
+- Rollback by reverting the Work Hub link and static page on this feature branch. No schema or existing production workflow changes.
+
+## References
+
+- [USCutter MH300 user manual, section 3](https://uscutter.com/content/PDFs/MH300_Manual.pdf)
+- [Roland VersaWorks 7 first step guide](https://downloadcenter.rolanddg.com/contents/manuals/VW7_STA_EN.pdf)
+- QR generation via github.com/kazuhikoarase/qrcode-generator (MIT), decoding via github.com/cozmo/jsQR (Apache 2.0). Licenses included inline.
