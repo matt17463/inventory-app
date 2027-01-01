@@ -92,3 +92,33 @@ test('USB output requires identification, test and review. No automatic retries'
  assert.equal(calls.length,2)
  assert.match(els.usbStatus.textContent,/Stopped/)
 })
+
+test('Team layouts rotate to fit and leave intact source shapes',()=>{
+ const a={w:12,h:3,paths:[[[0,0],[12,0],[12,3],[0,0]]]}
+ assert.throws(()=>env.nestTeam([a],10,.25,true,false,false))
+ let j=env.nestTeam([a,a],10,.25,true,false,true)
+ assert.equal(j.turns,2)
+ assert.equal(j.height,12.5)
+ assert.equal(a.paths[0][0][0],0)
+ assert(j.paths.flat().every(([x,y])=>x>=0&&y>=0&&x<=j.width&&y<=j.height))
+})
+test('Team proofs escape customer input and contain no cost fields',()=>{
+ els.teamName.value='<script>alert(0)</script>'
+ els.placement.value='Back'
+ els.ink.value='#abcdef'
+ const proof=env.teamProof([{text:'07',first:true,label:'Youth M',w:2,h:3,paths:[[[0,0],[2,3],[0,0]]]}])
+ assert.match(proof,/Youth M/)
+ assert.match(proof,/07/)
+ assert.doesNotMatch(proof,/<script>|laborRate|vinRate/)
+})
+test('Client Orders maps only personalization, size and garment data',()=>{
+ const src=readFileSync(new URL('../src/ClientOrders.jsx',import.meta.url),'utf8')
+ const body=src.slice(src.indexOf('function openTeamStudio'),src.indexOf('const [selected,setSelected]'))
+ let saved
+ vm.runInNewContext(body+';openTeamStudio()',{
+ items:[{name_on_back:'Lee',jersey_number:'07',quantity:2,size:'YM',recipient_name:'Private'}, {recipient_name:'Private',quantity:1}],
+ selected:{organization:'Test',order_number:'1'},window:{open:()=>({sessionStorage:{setItem:(k,v)=>{saved=v}},location:{replace(){}}})}})
+ assert.equal(JSON.parse(saved).rows.length,2)
+ assert.equal(JSON.parse(saved).rows[0][1],'07')
+ assert.doesNotMatch(saved,/Private/)
+})
