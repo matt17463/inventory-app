@@ -1,13 +1,13 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:"><title>Print & Cut Studio</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://*.supabase.co; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:"><title>Print & Cut Studio</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#173345;font:15px system-ui}header{background:#122e41;color:white;display:flex;align-items:center;justify-content:space-between;padding:20px 4%}h1{margin:0;font-size:23px;letter-spacing:-.7px}small{color:#8ce0d8;letter-spacing:1.6px;font-weight:bold;font-size:11px}main{display:grid;grid-template-columns:325px 1fr;gap:20px;margin:22px auto;width:94%;max-width:1350px}aside,article{background:white;border-radius:14px;padding:20px;box-shadow:0 2px 8px #1232}aside{align-self:start}label{display:block;font-size:13px;font-weight:600;margin:9px 0}input,select,button{width:100%;border:1px solid #c7d4dc;border-radius:7px;background:white;padding:9px;color:inherit;font:inherit;margin-top:5px}input[type=checkbox]{width:auto;accent-color:#047872}button{cursor:pointer;background:#076d69;color:white;font-weight:600;border:0}button:hover{background:#065854}button:disabled{opacity:.45;cursor:default}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}h2{font-size:16px;margin:0 0 8px}p{font-size:13px;line-height:1.48;color:#4c6270}#notice{padding:12px;background:#fff3da;color:#784311;border-radius:7px}#stage{background:radial-gradient(#cbd9df 1px,transparent 1px) 0 0/16px 16px,#e9f0f3;border-radius:10px;padding:20px}canvas{width:100%;height:52vh;display:block}#stats{font-size:15px;font-weight:600;margin:12px 0}article{min-width:0}summary{cursor:pointer;font-size:14px;font-weight:600}hr{border:0;border-top:1px solid #dae4e8;margin:18px 0}#error{color:#ab2031;font-weight:600}input[type=range]{padding:0;accent-color:#067973} @media(max-width:760px){main{grid-template-columns:1fr}canvas{height:40vh}}
 </style>
-<header><h1>Print &amp; Cut Studio</h1><small>TEAM • 0.5</small></header>
+<header><h1>Print &amp; Cut Studio</h1><small>TEAM • 0.6</small></header>
 <nav style="max-width:1350px;width:94%;margin:18px auto 0"><label>Output device<select id="route"><option value="bn">Roland BN2-30 · VersaWorks print and cut</option><option value="team">Team Production Studio</option><option value="htv">MH200 · HTV names and numbers</option><option value="mh">MH200 / MH300 · Separate PDF and PLT</option></select></label></nav>
 <main id="htv" style="display:none"><aside><section id="teamPanel" hidden><h2>Team Production Studio</h2><label>Job or team<input id="teamName" maxlength="90"></label><p id="importNote"></p>
-<details open><summary>Templates &amp; reorders</summary><label>Template name<input id="templateName"></label><select id="savedTeam" aria-label="Saved jobs"></select>
+<label>Template name<input id="templateName" maxlength="100"></label><details open><summary>My account • Mac and Windows</summary><p>Sign in to the same inventory account. Each save creates a version. Local font files stay on this computer.</p><button id="reloadAccount">Refresh account saves</button><select id="onlineItems" aria-label="Account saves"></select><div class="pair"><button id="newer" disabled>Newer</button><button id="older" disabled>Older</button></div><button id="pullAccount">Load account version</button><button id="pushStyle">Save template to account</button><button id="pushRoster">Save reorder to account</button><button id="deleteAccount">Delete account version</button><p id="onlineNote" role="status">Account connection unavailable. Local saves still work.</p></details><details><summary>Local templates &amp; reorders</summary><select id="savedTeam" aria-label="Saved jobs"></select>
 <div class="pair"><button id="saveTemplate">Save style</button><button id="restoreTeam">Load selected</button></div>
-<button id="saveJob">Save reorder on this device</button><p>Styles exclude rosters. Reorders include names and numbers in this browser only. Use a trusted shop profile. Reload custom fonts before rebuilding.</p><button id="forgetTeam">Remove selected</button><p id="savedNote" role="status"></p></details>
+<button id="copyLocal">Copy selected local save to account</button><button id="saveJob">Save reorder on this device</button><p>Styles exclude rosters. Reorders include names and numbers in this browser only. Use a trusted shop profile. Reload custom fonts before rebuilding.</p><button id="forgetTeam">Remove selected</button><p id="savedNote" role="status"></p></details>
 <hr><label>Placement<input id="placement" value="Jersey back"></label>
 <div class="pair"><label>Lettering<input type="color" id="ink" value="#112d49"></label><label>Base layer<input type="color" id="baseColor" value="#e4ad35"></label></div>
 <label>Outline width in mm · 0 for one color<input type="number" min="0" max="10" step=".25" value="0" id="rim"></label>
@@ -13431,19 +13431,26 @@ function listTeam(){
 function libraryAction(fn){
  try{fn()}catch(e){$('savedNote').textContent=e.message}
 }
-function saveTeam(job){
+function teamEntry(job){
  let name=$(job?'teamName':'templateName').value.trim()
  check(name,'Enter a name first.')
  check(!job||proofMarkup,'Build and review the roster first.')
  let entry={label:(job?'Reorder • ':'Style • ')+name+' · '+new Date().toLocaleString(),name,values:teamSettings()}
  if(job)entry.roster=$('roster').value
+ return entry
+}
+function saveTeam(job){
+ let entry=teamEntry(job)
  localStorage.setItem(keyTeam+Date.now(),JSON.stringify(entry));listTeam();$('savedNote').textContent='Saved locally.'
 }
 $('saveJob').onclick=()=>libraryAction(()=>saveTeam(true))
 $('saveTemplate').onclick=()=>libraryAction(()=>saveTeam(false))
-$('restoreTeam').onclick=()=>libraryAction(()=>{
+function localTeamEntry(){
  let key=$('savedTeam').value;check(key.startsWith(keyTeam),'Choose a saved entry.')
- let entry=JSON.parse(localStorage.getItem(key))
+ return JSON.parse(localStorage.getItem(key))
+}
+function loadTeamEntry(entry){
+ check(entry&&entry.values&&settings.every(k=>['string','boolean'].includes(typeof entry.values[k])),'Unsupported saved version.')
  if(entry.roster){$('teamName').value=entry.name;$('roster').value=entry.roster;$('importNote').textContent='Reorder loaded. Review before cutting.'}
  for(let id of settings){
   let el=$(id),v=entry.values[id]
@@ -13453,7 +13460,9 @@ $('restoreTeam').onclick=()=>libraryAction(()=>{
   }else if(el.type==='checkbox')el.checked=v;else el.value=v
  }
  resetHTV();recommend();$('savedNote').textContent=neededFont?'Reload font '+neededFont:'Settings loaded. Rebuild to review.'
-})
+}
+$('restoreTeam').onclick=()=>libraryAction(()=>loadTeamEntry(localTeamEntry()))
+if(typeof window!=='undefined')window.studioLibrary={entry:teamEntry,local:localTeamEntry,load:loadTeamEntry}
 $('forgetTeam').onclick=()=>libraryAction(()=>{
  let k=$('savedTeam').value
  if(k.startsWith(keyTeam)&&confirm('Remove this local saved entry?')){localStorage.removeItem(k);listTeam()}
@@ -13473,4 +13482,4 @@ function openTeam(){
 buttons();initRoland()
 if(typeof location!=='undefined'&&location.hash==='#team')openTeam()
 
-</script></html>
+</script><script type="module" src="/team-library.js"></script></html>
