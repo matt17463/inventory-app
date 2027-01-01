@@ -2,7 +2,15 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name:'team-library',
+    apply:'build',
+    buildStart(){ this.emitFile({type:'chunk',id:process.cwd()+'/src/teamLibrary.js',fileName:'team-library.js'}) },
+  }, {
+    name:'team-library-dev',
+    apply:'serve',
+    configureServer(server){server.middlewares.use((req,res,next)=>{if(req.url==='/team-library.js')req.url='/src/teamLibrary.js';next()})},
+  }],
   base: '/',
 
   /*
