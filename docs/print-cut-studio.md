@@ -1,3 +1,17 @@
+# Team Production Studio • 0.5 • 2027-01-01
+
+## Decision log
+
+Work Hub opens Team Production Studio. In Client Orders select a request, then choose Team Production Studio beside QBO CSV. Browser session storage hands off the current personalization fields once, without order changes or roster data in URLs. Check spelling, case and colors. Quantity expands to separate garments. Unpersonalized lines are skipped. For mixed colors, work in separate batches. Paste up to 60 rows per batch with tab-separated name, number, size, garment, garment color and letter color. Keep numbers formatted as text.
+
+Save style to reuse settings without names. Save reorder stores roster and settings only on this browser profile, accessible to other users of the profile. Use only a restricted shop device. Delete local entries when no longer needed. Clearing browser storage removes them. Re-select local font files before regeneration. Do not commit roster files or proofs.
+
+Set outline in mm for a solid offset backing plus face layer. Border adds to finished size. Verify layer compatibility and dimensions. Nesting compares shelf arrangements and can rotate lettering. Each active layer or split batch exports separately. Review all layers and use a pen before physical production. Approval proof is a downloadable HTML file for manual review and print-to-PDF, with no automatic delivery. Estimate uses nested HTV length and decoration bounding area for transfers. Enter actual rates, include waste, and account for taxes and overhead separately. Equipment suggestions are operator guidance only.
+
+## Active backlog
+
+Eleven automated checks passed plus simulated two-color raster, costs and restore checks. Verify live client handoff with a shop-approved order, actual font repeatability and physical USB compatibility. Revert the release to roll back. No database changes.
+
 # HTV 0.4 • 2027-01-01
 
 ## Decision log
