@@ -1,10 +1,20 @@
+# HTV 0.4 • 2027-01-01
+
+## Decision log
+
+Work Hub → Print & Cut Studio → MH200 HTV. Use local Chrome on the USB-connected Mac. Artwork modes remain file only. Only HTV exposes experimental WebUSB output. No persistent device IDs. A compatible device must identify as MH200 and expose one supported bulk endpoint. Selection sends no motion data. HPGL at 40 units/mm is assumed. A USB transfer receipt cannot verify movement. No retries after a stalled transfer.
+
+## Active backlog
+
+Eight software tests passed with simulated USB. Physical identification, protocol, orientation, feed, font fidelity and scale remain unverified. Remove blade holder and clear the carriage before the square test. Verify asymmetric lettering using a pen on scrap before installing the blade. Stop on mismatch. Never send a queued batch twice. Roll back by reverting this release.
+
 # Print & Cut Studio 0.3
 
 ## Decision log · 2026-12-31
 
 Work Hub opens /print-cut-studio.html in a separate tab. The studio runs locally in that tab. Only the two offsets per selected machine persist in browser storage. The private offline build includes test contours. The repository build omits them. Do not add original artwork, serial numbers, job IDs or device paths to this repository.
 
-Use Studio QR tickets only for offline file matching. The separate ticket carries a revision and two CRC32 checksums for accidental mismatch detection. These are not signatures. Machine tickets are disabled. The PLT footer retains QR=0. The output stream is wired solely to an in-memory test receiver. There is no printer queue, live cutter port, network request or automatic dispatch.
+Use Studio QR tickets only for offline file matching. The separate ticket carries a revision and two CRC32 checksums for accidental mismatch detection. These are not signatures. Machine tickets are disabled. The PLT footer retains QR=0. The MH registration output stream is wired solely to an in-memory test receiver. Registration mode has no direct dispatch.
 
 ## BN2-30 decision log and backlog · 2026-12-31
 
