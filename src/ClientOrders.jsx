@@ -86,6 +86,27 @@ function quoteSummary(request,items){
 
 export default function ClientOrders(){
   const [rows,setRows]=useState([]);
+  function openTeamStudio(){
+    const clean=value=>String(value??'').replace(/[\r\n\t]/g,' ').trim();
+    const rows=[];
+    let skipped=0;
+    const colors=new Set();
+    for(const item of items){
+      const name=clean(item.name_on_back),number=clean(item.jersey_number);
+      if(!name&&!number){skipped++;continue;}
+      const qty=Number(item.quantity??1);
+      if(!Number.isInteger(qty)||qty<1||qty+rows.length>60){setMessage('Select a batch of up to 60 personalized garments. Split larger jobs in Team Production Studio using paste.');return;}
+      if(item.name_text_color)colors.add(clean(item.name_text_color));
+      for(let i=0;i<qty;i++)rows.push([name,number,clean(item.mapped_size||item.size),clean(item.garment_type),clean(item.mapped_color||item.garment_color),clean(item.name_text_color)]);
+    }
+    const tab=window.open('about:blank','_blank');
+    if(!tab){setMessage('Allow pop-ups to open Team Production Studio.');return;}
+    try{
+      tab.sessionStorage.setItem('teamImport',JSON.stringify({label:[selected.organization,selected.order_number].filter(Boolean).join(' • '),rows,note:rows.length+' garments imported. '+skipped+' unpersonalized lines skipped. Check sizes and set the face color. Requested colors: '+([...colors].join(', ')||'unspecified')+'. Separate mixed colors into batches.'}));
+      tab.opener=null;
+      tab.location.replace('/print-cut-studio.html#team');
+    }catch{tab.close();setMessage('Browser storage unavailable. Paste the roster into Team Production Studio.');}
+  }
   const [selected,setSelected]=useState(null);
   const [items,setItems]=useState([]);
   const [attachments,setAttachments]=useState([]);
@@ -535,6 +556,7 @@ export default function ClientOrders(){
             <div className="button-row">
               <button disabled={busy} onClick={saveRequest}>Save all changes</button>
               <button type="button" className="secondary-button" onClick={downloadInvoiceCsv}>Download invoice CSV</button>
+              <button type="button" className="secondary-button" disabled={busy} onClick={openTeamStudio}>Team Production Studio</button>
               <button type="button" className="secondary-button" onClick={downloadQuickBooksCsv} title="Exports tax as a Sales Tax service-item line so the native QBO sales-tax engine is not used.">QBO CSV</button>
               <button type="button" className="secondary-button" onClick={copyQuote}>Copy quote summary</button>
               <a className="secondary-button" href={'mailto:'+selected.contact_email+'?subject='+encodeURIComponent('Skilled Crafting '+selected.order_number)}>Email customer</a>

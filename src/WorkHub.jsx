@@ -182,6 +182,7 @@ export default function WorkHub(){
     <Link to="/marketing"><strong>Prospect / customer</strong><span>Develop the lead, quote and approve artwork</span></Link>
     <Link to="/team-stores"><strong>School or group order</strong><span>Recurring Woo store or QuickBooks invoice request</span></Link>
     <Link to="/client-orders"><strong>Client order form</strong><span>Review one-time orders and prepare invoices</span></Link>
+    <a href="/print-cut-studio.html#team" target="_blank" rel="noopener noreferrer"><strong>Team Production Studio</strong><span>Roster, templates, two-color lettering, costs, proofs and reorders</span></a>
     <a href="/print-cut-studio.html" target="_blank" rel="noopener noreferrer"><strong>Print &amp; Cut Studio</strong><span>Add VersaWorks cutlines for the BN2-30 or prepare MH200 / MH300 sheets.</span></a>
     <Link to="/dtf-studio"><strong>DTF Prep Studio</strong><span>Live Source / Proof, background cleanup, halftones and R2 artwork handoff</span></Link>
    </div>
