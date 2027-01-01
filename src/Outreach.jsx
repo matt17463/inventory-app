@@ -105,6 +105,9 @@ const sheets = [
     "Do you require union-made items, union printing or approved vendors?",
     "Who approves logo use and local chapter designs?",
   ],
+  ["🏁","Car show organizers","other","show chair, registration lead or awards coordinator","What goes in each registration bag, and when do you choose suppliers?","One event design can tie the dash plaque, volunteer shirts and awards together.","Show a 3 × 2 inch metal dash plaque.","Offer a sponsor award with interchangeable category text.","Suggest volunteer shirts by role or a preorder event tee.","How many entrants get plaques, and how many classes and places need awards?","When are sponsors final and who signs off on proofs?"],
+  ["🔧","Performance shops","business","owner, service manager or build coordinator","When someone picks up a finished build, what do they take home to remember it?","A numbered keepsake can carry the shop name and a detail unique to each build.","Show a black metal display plaque with a matching key tag.","Offer a short run of contour-cut logo decals for delivery bags.","Ask about crew shirts and retail patch hats.","How many builds leave each month, and who verifies the specifications?","Would you use this as a delivery gift or sell it at the counter?"],
+  ["🚘","Car clubs","club","president, membership chair or merchandise lead","Who takes care of sizes, payments and late orders when members want club gear?","Members can order individually through a club store, or the board can buy welcome kits in one order.","Bring a club decal and a matching patch hat.","Suggest a tee and hoodie for a small member store.","Offer a membership coin or anniversary kit.","When does the board meet, and who approves the logo?","Would members pay individually or would the club buy a batch?"],
 ];
 const library = [
   "Primary selling points\n\n• School spirit wear programs designed around school colors and mascots.\n• Dedicated online school stores.\n• Fundraising opportunities for PTOs and PTAs.\n• Youth and adult sizing so the entire family can participate.\n• Affordable entry-level apparel alongside premium options.\n• Multiple design choices for the same school.\n• Year-round ordering opportunities for newly enrolled students.\n• Reduced administrative workload for PTO volunteers and school staff.\n• Ability to accommodate individual orders without organizing another school-wide campaign.\n• Separate merchandise options for teachers and staff.\n\nProducts to mention\n\n• T-shirts\n• Hoodies and sweatshirts\n• Long-sleeve shirts\n• Staff polos and quarter-zips\n• Hats and beanies\n• Water bottles and tumblers\n• Stickers and decals\n• Backpack tags\n• Magnets\n• Staff appreciation gifts\n• Personalized engraved products\n\nSpecial events and additional opportunities\n\n• Back-to-school merchandise\n• Kindergarten welcome items\n• Fifth-grade graduation shirts\n• Field day shirts\n• Class-specific apparel\n• School fun runs\n• Reading challenges\n• School carnivals\n• Teacher appreciation week\n• Volunteer appreciation gifts\n• School auction merchandise\n• Holiday fundraising campaigns\n• Student recognition awards\n\nQuestions Diana can ask\n\n• Do you currently have a school spirit wear program?\n• Is your merchandise available throughout the year or only during specific ordering windows?\n• Does your PTO receive any fundraising revenue from merchandise sales?\n• Who currently manages ordering, payments and distribution?\n• Can families order individual replacement items?\n• Do you have any upcoming school events that require custom merchandise?\n• Would you be interested in seeing what a dedicated online school store could look like?\n\nSuggested conversation starter\n\nWe work with schools and PTOs to provide custom spirit wear and fundraising opportunities through dedicated online stores. Families can order directly, which can take a lot of the administrative work off volunteers. We also accommodate individual orders throughout the year. Would that be something your school might be interested in exploring?\n\nBest contact: PTO president, fundraising coordinator, spirit wear coordinator, school secretary or principal.",
@@ -115,6 +118,9 @@ const library = [
   "Primary selling points\n\n• Association-wide merchandise programs.\n• Individual team apparel.\n• Personalized player and supporter merchandise.\n• Fundraising opportunities.\n• Practice and warmup apparel.\n• Tournament merchandise.\n• End-of-season gifts and recognition.\n• Small orders and replacement items.\n\nProducts to mention\n\n• Performance shooting shirts\n• Practice shirts\n• Warmup apparel\n• Team hoodies\n• Basketball parent apparel\n• Personalized shirts with player numbers\n• Coaches' apparel\n• Team-branded water bottles\n• Gym bag tags\n• Stickers and vehicle decals\n• Tournament banners\n• Coach appreciation gifts\n\nAdditional opportunities\n\n• Registration campaigns\n• Basketball camps\n• Skills clinics\n• Tournament merchandise\n• Championship apparel\n• Team banquet gifts\n• Volunteer recognition\n\nQuestions Diana can ask\n\n• Does SKYAA currently offer fan apparel to families?\n• Are parents able to purchase personalized merchandise supporting their player?\n• Is there an opportunity for merchandise sales to help offset program costs?\n• Who coordinates tournament and championship apparel?\n• Would coaches benefit from a consistent source for team merchandise?\n\nBest contact: Basketball program director, association president, board members or fundraising coordinator.",
   "Primary selling points\n\n• Church-branded merchandise and apparel.\n• Dedicated online merchandise stores.\n• Ministry-specific apparel.\n• Volunteer identification and recognition.\n• Fundraising opportunities for missions and youth programs.\n• Small-group and special-event merchandise.\n• Consistent branding across ministries.\n• Personalized gifts and engraved products.\n• Flexible ordering for growing congregations and volunteer teams.\n\nMinistry-specific opportunities\n\nMinistry or program\nProducts and opportunities\n\nChildren's ministry\nVolunteer shirts, children's apparel, identification badges\n\nYouth ministry\nHoodies, camp shirts, retreat merchandise\n\nWorship team\nBranded apparel and personalized accessories\n\nWelcome team\nPolos, shirts, name badges\n\nSecurity team\nIdentification apparel and badges\n\nOutreach ministry\nCommunity service shirts and event signage\n\nMission teams\nTrip shirts, fundraising merchandise and travel accessories\n\nMen's and women's ministries\nRetreat apparel, tumblers and personalized gifts\n\nSmall groups\nCustom shirts and group merchandise\n\nChurch staff\nProfessional polos, quarter-zips and outerwear\n\nSpecial events\n\n• Vacation Bible School\n• Summer camps\n• Youth retreats\n• Mission trips\n• Baptisms\n• Easter and Christmas programs\n• Church anniversaries\n• Community outreach events\n• Marriage retreats\n• Volunteer appreciation events\n• Pastor appreciation\n• Conferences\n\nAdditional products\n\n• Engraved tumblers\n• Personalized drinkware\n• Custom hats\n• Stickers and decals\n• Name badges\n• Welcome gifts\n• Engraved plaques\n• Branded signs\n• Volunteer appreciation gifts\n• Custom bookmarks and keepsakes\n\nQuestions Diana can ask\n\n• Does the church currently offer branded merchandise to its congregation?\n• Do individual ministries arrange their own apparel orders?\n• Are you planning any upcoming retreats, camps or mission trips?\n• Would an online merchandise store help support ministry fundraising?\n• Do you have an existing supplier for volunteer apparel and name badges?\n• How do you currently recognize volunteers and ministry leaders?\n\nSuggested conversation starter\n\nWe offer custom apparel and merchandise for churches, individual ministries and special events. We can help with everything from volunteer shirts and youth camp merchandise to mission-trip fundraising and personalized appreciation gifts. We can also provide an online store for congregation members to order directly.\n\nBest contact: Executive pastor, church administrator, communications director, youth pastor, children's ministry director or volunteer coordinator.",
   "Assuming WEA refers to the Washington Education Association or one of its local affiliates.\n\nPrimary selling points\n\n• Association-branded apparel.\n• Member merchandise programs.\n• Dedicated online stores.\n• Individual member ordering.\n• Local chapter customization.\n• Conference and training merchandise.\n• Member recognition and appreciation.\n• Small-quantity orders for individual chapters and committees.\n• Consistent branding across multiple locations.\n\nProducts to mention\n\n• Association T-shirts\n• Solidarity and campaign apparel\n• Hoodies and sweatshirts\n• Professional polos\n• Quarter-zips\n• Custom patch hats\n• Tote bags\n• Personalized tumblers\n• Stickers and decals\n• Name badges\n• Conference merchandise\n• Recognition plaques\n• Retirement gifts\n\nAdditional opportunities\n\n• New member welcome packages\n• Annual conferences\n• Professional development events\n• Membership recruitment campaigns\n• Leadership recognition\n• Teacher appreciation\n• Retirement recognition\n• Local association events\n• Legislative advocacy events\n\nQuestions Diana can ask\n\n• Does the association have an existing merchandise program?\n• Can individual members purchase branded apparel directly?\n• Do local chapters have the ability to order customized merchandise?\n• Who coordinates conference and event merchandise?\n• Are there specific purchasing or union-production requirements for vendors?\n\nBest contact: Local association president, executive director, membership coordinator, communications director or event coordinator.\n\nImportant: Some labor organizations have union-made or union-printed purchasing requirements. Diana should identify those requirements before suggesting that we can fulfill an order.",
+  "1   Find the right contact\nLook up five upcoming shows on club calendars. Check the organizer’s event page for registration perks, the planning contact and bid dates. Start before supplier selection.\n\n2   Introduce yourself\n“Hi, I’m Diana with [approved business name]. Could I speak with the show committee? What goes in each registration bag, and when do you choose suppliers?”\n\nTalking points\nOne event design can tie the dash plaque, volunteer shirts and awards together.\n• Show a 3 × 2 inch metal dash plaque.\n• Offer a sponsor award with interchangeable category text.\n• Suggest volunteer shirts by role or a preorder event tee.\n\n3   Ask and listen\n• How many entrants get plaques, and how many classes and places need awards?\n• When are sponsors final and who signs off on proofs?\n• Could I bring a dash plaque and one award sample to your next planning meeting?\n\nFrequently asked questions\nWe have a trophy supplier.\nCould we help with just the registration plaques or a sponsor thank-you?\n\nWhat if attendance changes?\nWe can quote the guaranteed registration count and a separate extra batch. Matt will check the last date for changes.\n\nCan sponsors appear on everything?\nSend approved files and placement rules. We’ll proof the smallest item first so you can check legibility.\n\n4   Email draft for review\nSubject — the registration bag for [show]\nHi [name], I’m Diana with [approved business name]. Would a sample plaque for the first registered cars help with your committee meeting? Would [day] or [day] work for a quick conversation?\nDiana · [contact details]\n\n5   Save the next step\nChoose Add client and notes. Record the event date, pickup date, guaranteed count, award list and sponsor deadline. Confirm preferred contact and set an owner and date. Send interested leads to Matt for a quote or store review. Confirm artwork rights, costs, minimums and timing before making commitments.\n\nFollow up\nIf welcome, check back after three business days. “Would it help to see a sample before [milestone]?” After a week, ask whether to revisit next season, then pause. Respect opt-outs immediately.",
+  "1   Find the right contact\nFind five local tuners or restoration shops with recent public build posts. Note one specific detail. Call the front desk for a quiet appointment before visiting.\n\n2   Introduce yourself\n“Hi, I’m Diana with [approved business name]. Could I speak with the service manager? When someone picks up a finished build, what do they take home to remember it?”\n\nTalking points\nA numbered keepsake can carry the shop name and a detail unique to each build.\n• Show a black metal display plaque with a matching key tag.\n• Offer a short run of contour-cut logo decals for delivery bags.\n• Ask about crew shirts and retail patch hats.\n\n3   Ask and listen\n• How many builds leave each month, and who verifies the specifications?\n• Would you use this as a delivery gift or sell it at the counter?\n• Could we try one display plaque for your next delivery and review it together?\n\nFrequently asked questions\nEvery build is different.\nKeep the shop artwork fixed. Change only the approved build number and specs on each proof.\n\nCan this go under the hood?\nThis sample is for display. We need to validate the material, attachment and environment before offering an installed version.\n\nWe already sell shirts.\nWould a matching key tag add something to your handoff without stocking more sizes?\n\n4   Email draft for review\nSubject — a keepsake for [shop] deliveries\nHi [name], I’m Diana with [approved business name]. I noticed [specific build detail]. Could I show you a numbered display plaque and matching tag for a future delivery? Would [day] or [day] work for a quick conversation?\nDiana · [contact details]\n\n5   Save the next step\nChoose Add client and notes. Record monthly deliveries, intended use, approved fields, proof contact and next pickup. Confirm preferred contact and set an owner and date. Send interested leads to Matt for a quote or store review. Confirm artwork rights, costs, minimums and timing before making commitments.\n\nFollow up\nIf welcome, check back after three business days. “Would it help to see a sample before [milestone]?” After a week, ask whether to revisit next season, then pause. Respect opt-outs immediately.",
+  "1   Find the right contact\nFind five active clubs on cruise calendars and club websites. Verify the next meeting and use the public officer contact. Ask for a short agenda slot.\n\n2   Introduce yourself\n“Hi, I’m Diana with [approved business name]. Could I speak with the membership chair? Who takes care of sizes, payments and late orders when members want club gear?”\n\nTalking points\nMembers can order individually through a club store, or the board can buy welcome kits in one order.\n• Bring a club decal and a matching patch hat.\n• Suggest a tee and hoodie for a small member store.\n• Offer a membership coin or anniversary kit.\n\n3   Ask and listen\n• When does the board meet, and who approves the logo?\n• Would members pay individually or would the club buy a batch?\n• Could I show two samples at your meeting and let members vote on the first item?\n\nFrequently asked questions\nDo we have to buy inventory?\nFor eligible store items, members can order directly. Matt will confirm minimums and fulfillment for each item.\n\nCan the club raise money?\nTell us the goal. Matt can model the costs and submit written terms for board review.\n\nCan new members order later?\nWe can discuss keeping core items available and using a separate deadline for anniversary gear.\n\n4   Email draft for review\nSubject — member gear for [club]\nHi [name], I’m Diana with [approved business name]. Could I bring a decal and hat to your next meeting so members can choose what to try first? Would [day] or [day] work for a quick conversation?\nDiana · [contact details]\n\n5   Save the next step\nChoose Add client and notes. Record member count, logo permission, payment model, pickup plan and next board date. Confirm preferred contact and set an owner and date. Send interested leads to Matt for a quote or store review. Confirm artwork rights, costs, minimums and timing before making commitments.\n\nFollow up\nIf welcome, check back after three business days. “Would it help to see a sample before [milestone]?” After a week, ask whether to revisit next season, then pause. Respect opt-outs immediately.",
   "Skilled Crafting | SoundMark Customs\n\nDiana’s primary objective is to introduce the business, identify potential needs, and establish a connection. She doesn't need to understand the production process, develop quotes, or negotiate agreements. Once someone expresses interest, she can introduce them to Matt.\n\nThese are the core selling points Diana should be familiar with, regardless of whom she is contacting.\n\n• Locally owned and operated — Based in the Port Orchard area.\n• No minimum quantities on many products — We can accommodate individual purchases as well as large organizational orders.\n• Custom online storefronts — Organizations can have their own branded online shopping experience.\n• Fundraising opportunities — Organizations can generate revenue through merchandise sales.\n• No inventory headaches — Online ordering can eliminate the need for organizations to purchase and maintain merchandise inventory.\n• Individual ordering — Parents, members and employees can purchase directly from us.\n• Easy reordering — New students, late registrations, replacement items and new employees can be accommodated.\n• Personalization — Names, numbers, positions, graduation years and other individual details.\n• Design assistance — We can help develop merchandise designs around existing logos, mascots, colors and themes.\n• More than apparel — We also offer engraved products, custom drinkware, stickers, patches, signage, recognition gifts and promotional merchandise.\n• Personal customer service — Clients work directly with the owner throughout the development and ordering process.\n• Flexible programs — We can accommodate a single event, seasonal campaign, ongoing merchandise store or organization-wide program.",
   "What is your minimum order?\nMany of our products have no minimum order requirement.\n\nCan we have our own online store?\nYes. We can develop a dedicated store around your organization's branding and merchandise needs.\n\nCan we use this as a fundraiser?\nYes. We can develop a fundraising arrangement specific to your organization.\n\nHow much money would we make?\nMatt can walk you through the fundraising options and potential returns based on the products selected.\n\nDo we have to purchase inventory?\nWe offer direct-order programs that can eliminate the need to purchase inventory in advance.\n\nCan people order individually?\nYes. Individual ordering is one of the primary benefits of our online stores.\n\nCan you use our existing logo?\nYes, provided your organization has permission to use it. We can also assist with preparing designs.\n\nCan you put names and numbers on items?\nYes, we offer several personalization options.\n\nWhat if we already have a supplier?\nWe can also help with specialty products, smaller orders, recognition gifts and projects your existing supplier may not accommodate.\n\nHow much does it cost?\nPricing depends on the product, design, quantity and customization. Matt can prepare specific options for you.\n\nHow quickly can you complete an order?\nMatt can confirm availability and production timing based on your event date and requirements.\n\nCan we see examples?\nAbsolutely. Matt can provide examples of relevant products and programs.\n\nCan you handle a large order?\nWe accommodate both large and small organizations. Matt can confirm capacity for your specific project.",
   "Once someone expresses interest, Diana should try to obtain the following information without turning the conversation into an extensive interview.\n\n• Organization name\n• Contact name and position\n• Email address\n• Phone number\n• Preferred contact method\n• Products or services of interest\n• Approximate number of participants, if known\n• Upcoming event or deadline\n• Interest in fundraising\n• Interest in an online store\n• Current supplier, if voluntarily disclosed\n• Any frustrations with their current ordering process\n• Any special purchasing requirements\n\nSuggested handoff\n\nThat sounds like something we may be able to help with. Matt owns the business and works directly with our customers to develop their programs. Would it be okay if I introduced you to him so he can discuss some options specific to your organization?",
@@ -130,6 +136,7 @@ const topics = [
   "Experience and client problems",
   "Outreach priorities",
 ];
+const priorityMode = sheets.length + topics.length - 1;
 const optional = {
   role: "Contact role",
   email: "Email",
@@ -197,7 +204,7 @@ export default function Outreach({ data, canWrite, advanced, reload, open }) {
   }, [step, draft !== null]);
   const [mode, show] = useState(-1);
   const label =
-    mode < 0 ? title : mode < 8 ? title + " • full guide" : topics[mode - 8];
+    mode < 0 ? title : mode < sheets.length ? title + " • full guide" : topics[mode - sheets.length];
   const key = "Outreach guide • " + label;
   function change(n) {
     warn("");
@@ -205,7 +212,7 @@ export default function Outreach({ data, canWrite, advanced, reload, open }) {
     window.scrollTo(0, 0);
   }
   function reference(n) {
-    const k = "Outreach guide • " + topics[n - 8];
+    const k = "Outreach guide • " + topics[n - sheets.length];
     return (
       (
         overrides[k] ||
@@ -219,7 +226,7 @@ export default function Outreach({ data, canWrite, advanced, reload, open }) {
       )?.body || library[n]
     );
   }
-  const rows = parse(reference(13));
+  const rows = parse(reference(priorityMode));
   function targets(all) {
     return rows.map(([type, name, reason], n) =>
       !all && Number(type) !== index + 1 ? null : (
@@ -247,7 +254,7 @@ export default function Outreach({ data, canWrite, advanced, reload, open }) {
           <button
             key={t}
             onClick={() => {
-              change(i + 8);
+              change(i + sheets.length);
               go(2);
             }}
           >
@@ -400,7 +407,7 @@ Many products have no minimum. Discuss a group order or an online store. Leave q
           </div>
           <button
             onClick={() => {
-              change(13);
+              change(priorityMode);
               go(2);
             }}
           >
@@ -518,7 +525,7 @@ Many products have no minimum. Discuss a group order or an online store. Leave q
             <>
               <label>
                 Edit shared guide for {label}
-                {mode === 13 && (
+                {mode === priorityMode && (
                   <p>
                     One line per prospect in priority order. Type number |
                     organization | opportunity.{" "}
@@ -538,11 +545,11 @@ Many products have no minimum. Discuss a group order or an online store. Leave q
                 onClick={() =>
                   run(async () => {
                     if (
-                      mode === 13 &&
+                      mode === priorityMode &&
                       parse(draft).some(
                         (a) =>
                           a.length !== 3 ||
-                          !/^[1-8]$/.test(a[0]) ||
+                          !sheets.some((_, i) => String(i + 1) === a[0]) ||
                           !a[1] ||
                           !a[2],
                       )
@@ -555,7 +562,7 @@ Many products have no minimum. Discuss a group order or an online store. Leave q
                       {
                         title: key,
                         kind: "other",
-                        segment: mode >= 8 ? "all" : segment,
+                        segment: mode >= sheets.length ? "all" : segment,
                         status: "draft",
                         body: draft,
                       },
@@ -585,7 +592,7 @@ Many products have no minimum. Discuss a group order or an online store. Leave q
                 <>
                   <button onClick={() => change(mode === -1 ? index : -1)}>
                     {mode === -1
-                      ? "Full guide and product ideas"
+                      ? "Full guide, FAQs and product ideas"
                       : "Back to short call sheet"}
                   </button>
                   {info.org ? (
@@ -609,7 +616,7 @@ Many products have no minimum. Discuss a group order or an online store. Leave q
               )}
               <div className="paper">
                 <h2>{label}</h2>
-                {mode === 13 ? (
+                {mode === priorityMode ? (
                   <>
                     <p>
                       Suggested order based on timing and fit. Verify suppliers
@@ -695,7 +702,7 @@ Many products have no minimum. Discuss a group order or an online store. Leave q
                   <summary>
                     Handoff checklist and suggested introduction
                   </summary>
-                  <article>{reference(10)}</article>
+                  <article>{reference(sheets.length + 2)}</article>
                 </details>
                 <label>
                   Who follows up?
