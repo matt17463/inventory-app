@@ -2,9 +2,29 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#173345;font:15px system-ui}header{background:#122e41;color:white;display:flex;align-items:center;justify-content:space-between;padding:20px 4%}h1{margin:0;font-size:23px;letter-spacing:-.7px}small{color:#8ce0d8;letter-spacing:1.6px;font-weight:bold;font-size:11px}main{display:grid;grid-template-columns:325px 1fr;gap:20px;margin:22px auto;width:94%;max-width:1350px}aside,article{background:white;border-radius:14px;padding:20px;box-shadow:0 2px 8px #1232}aside{align-self:start}label{display:block;font-size:13px;font-weight:600;margin:9px 0}input,select,button{width:100%;border:1px solid #c7d4dc;border-radius:7px;background:white;padding:9px;color:inherit;font:inherit;margin-top:5px}input[type=checkbox]{width:auto;accent-color:#047872}button{cursor:pointer;background:#076d69;color:white;font-weight:600;border:0}button:hover{background:#065854}button:disabled{opacity:.45;cursor:default}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}h2{font-size:16px;margin:0 0 8px}p{font-size:13px;line-height:1.48;color:#4c6270}#notice{padding:12px;background:#fff3da;color:#784311;border-radius:7px}#stage{background:radial-gradient(#cbd9df 1px,transparent 1px) 0 0/16px 16px,#e9f0f3;border-radius:10px;padding:20px}canvas{width:100%;height:52vh;display:block}#stats{font-size:15px;font-weight:600;margin:12px 0}article{min-width:0}summary{cursor:pointer;font-size:14px;font-weight:600}hr{border:0;border-top:1px solid #dae4e8;margin:18px 0}#error{color:#ab2031;font-weight:600}input[type=range]{padding:0;accent-color:#067973} @media(max-width:760px){main{grid-template-columns:1fr}canvas{height:40vh}}
 </style>
-<header><h1>Print &amp; Cut Studio</h1><small>FILE ONLY • 0.3</small></header>
-<nav style="max-width:1350px;width:94%;margin:18px auto 0"><label>Output device<select id="route"><option value="bn">Roland BN2-30 · VersaWorks print and cut</option><option value="mh">MH200 / MH300 · Separate PDF and PLT</option></select></label></nav>
-<main id="bn">
+<header><h1>Print &amp; Cut Studio</h1><small>HTV • 0.4</small></header>
+<nav style="max-width:1350px;width:94%;margin:18px auto 0"><label>Output device<select id="route"><option value="bn">Roland BN2-30 · VersaWorks print and cut</option><option value="htv">MH200 · HTV names and numbers</option><option value="mh">MH200 / MH300 · Separate PDF and PLT</option></select></label></nav>
+<main id="htv" style="display:none"><aside><h2>01 &nbsp; Names &amp; numbers</h2>
+<label>One item per line · name, tab, number<textarea id="roster" rows="5" style="font:inherit;width:100%;padding:8px" placeholder="MARTINEZ&#9;07&#10;JONES&#9;12"></textarea></label>
+<p>Paste two spreadsheet columns or enter names or numbers alone. Use a tab or comma to separate fields. Leading zeros are kept.</p>
+<label>Typeface<select id="family"><option>Arial</option><option>Impact</option><option>Verdana</option><option>Georgia</option><option>Times New Roman</option><option>Courier New</option><option>sans-serif</option></select></label>
+<label>Load a local font<input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2"></label>
+<label><input type="checkbox" id="heavy" checked> Bold</label>
+<label><input type="checkbox" id="caps" checked> Uppercase</label>
+<hr><h2>02 &nbsp; Size limits · inches</h2>
+<div class="pair"><label>Name height<input id="nh" type="number" step=".1" value="2"></label><label>Max width<input id="nw" type="number" step=".1" value="11"></label></div>
+<div class="pair"><label>Number height<input id="dh" type="number" step=".1" value="8"></label><label>Max width<input id="dw" type="number" step=".1" value="10"></label></div>
+<label>Long items<select id="fit"><option value="scale">Shrink proportionally</option><option value="compress">Compress width, keep height</option></select></label>
+<div class="pair"><label>Usable width<input type="number" id="roll" value="19" step=".1"></label><label>Gap<input type="number" id="space" value=".25" step=".05"></label></div>
+<label><input type="checkbox" id="reverse" checked> Mirror for HTV</label>
+<label><input type="checkbox" id="boxes"> Weed box around each item</label>
+<button id="generate">Build cut preview</button></aside>
+<article><h2>HTV • Cut only</h2><p id="summary" role="status">Enter the lettering and build a preview. No registration marks or ink.</p>
+<div style="background:#eef3f5;padding:10px"><canvas id="cloth"></canvas></div>
+<p id="measure" style="white-space:pre-line;max-height:170px;overflow:auto"></p>
+<div class="pair"><button id="svgOut" disabled>Save SVG</button><button id="pltOut" disabled>Save HPGL draft</button></div>
+<p>Inspect thin strokes and enclosed shapes. Outlines are traced from rendered text. Installed fonts vary by computer. Load your team font for consistency. The draft assumes 40 units/mm and requires scale and orientation verification.</p>
+<hr><h2>MH200 • Experimental USB output</h2><p>Use Chrome on the connected Mac. Select only your MH200. Generic USB names and ambiguous endpoints are blocked. Remove the blade holder before testing. Set origin and clear the carriage. Use a pen to verify scale and direction before installing a blade.</p><button id="pickUSB">Identify MH200 • no motion</button><button disabled id="probeUSB">Send 1 inch blade-free test</button><label><input id="verified" type="checkbox"> I verified scale, orientation and clearance for this cut</label><button disabled id="cutUSB">Review and send to MH200</button><p id="usbStatus" role="status"></p></article></main><main id="bn">
 <aside>
 <h2>01 &nbsp; Import artwork</h2>
 <label>PNG or JPEG<input id="bnFile" type="file" accept="image/png,image/jpeg"></label>
@@ -13071,7 +13091,7 @@ function initRoland(){
  let art,layout,serial=0,name,alpha,cache
  function route(){
   let active=$('route').value==='bn'
-  bn.style.display=active?'grid':'none';mh.style.display=active?'none':'grid'
+  bn.style.display=active?'grid':'none';mh.style.display=$('route').value==='mh'?'grid':'none';$('htv').style.display=$('route').value==='htv'?'grid':'none';if($('route').value==='htv')drawHTV()
   if(active)paint();else draw()
  }
  function paint(){
@@ -13143,6 +13163,139 @@ function initRoland(){
  }
  window.onresize=route;route()
 }
-initRoland()
+
+function lettering(text,height,limit,font,compress){
+ const c=document.createElement('canvas'),g=c.getContext('2d')
+ g.font=font
+ const m=g.measureText(text),left=Math.ceil(m.actualBoundingBoxLeft)+5,top=Math.ceil(m.actualBoundingBoxAscent)+5
+ c.width=left+Math.ceil(m.actualBoundingBoxRight)+5;c.height=top+Math.ceil(m.actualBoundingBoxDescent)+5
+ check(c.width*c.height<6000000&&c.width<16000,'Shorten the line.')
+ g.font=font;g.fillStyle='black';g.fillText(text,left,top)
+ let data=g.getImageData(0,0,c.width,c.height).data,l=c.width,r=-1,t=c.height,b=-1
+ for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(data[4*(y*c.width+x)+3]>=128){l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y)}
+ check(r>=l,'No visible glyphs.')
+ let W=r-l+1,H=b-t+1,ideal=height*W/H,w=Math.min(limit,ideal),h=compress?height:height*w/ideal
+ let paths=bnPaths(g.getImageData(l,t,W,H).data,W,H,w*25.4,h*25.4,0,'trace',true)
+ return {text,w,h,paths:paths.map(p=>p.map(([x,y])=>[x/25.4,y/25.4]))}
+}
+function htvPlan(items,roll,gap,mirror,box){
+ let pad=box?.15:0,x=.25,y=.25,row=0,paths=[],width=0
+ for(let item of items){
+  let {w,h}=item
+  check(w+2*pad+.5<=roll,'An item exceeds usable width including margins.')
+  if(x+w+2*pad+.25>roll){x=.25;y+=row+gap;row=0}
+  for(let p of item.paths)paths.push(p.map(([a,b])=>[x+pad+(mirror?w-a:a),y+pad+b]))
+  let R=x+w+2*pad,B=y+h+2*pad
+  if(box)paths.push([[x,y],[R,y],[R,B],[x,B],[x,y]])
+  row=Math.max(row,h+2*pad);width=Math.max(width,R+.25);x=R+gap
+ }
+ let height=y+row+.25
+ check(paths.length&&height<=120&&paths.reduce((n,p)=>n+p.length,0)<300000,'Split the roster into smaller batches (120 inches maximum).')
+ return {paths,width,height}
+}
+function vinyl(j){
+ return 'IN;SP1;PA;'+j.paths.map(p=>p.map(([x,y],i)=>(i?'PD':'PU')+Math.round((j.width-x)*1016)+','+Math.round((j.height-y)*1016)+';').join('')).join('')+'PU;SP0;'
+}
+function usbEndpoint(device){
+ let eps=[]
+ for(let cfg of device.configurations)for(let iface of cfg.interfaces)for(let a of iface.alternates)
+ if([7,255].includes(a.interfaceClass)&&a.alternateSetting===0)for(let ep of a.endpoints)
+ if(ep.type==='bulk'&&ep.direction==='out')eps.push([cfg.configurationValue,iface.interfaceNumber,ep.endpointNumber])
+ check(eps.length===1,'No unique compatible USB output. Nothing sent.')
+ return eps[0]
+}
+async function sendVinyl(device,job){
+ check(/MH[\s_-]*200\b/i.test(device.productName||''),'Unexpected device.');let [cfg,num,ep]=usbEndpoint(device),buf=new TextEncoder().encode(vinyl(job))
+ await device.open()
+ try{
+  if(device.configuration?.configurationValue!==cfg)await device.selectConfiguration(cfg)
+  await device.claimInterface(num)
+  try{for(let i=0;i<buf.length;i+=512){
+   let chunk=buf.slice(i,i+512),result=await device.transferOut(ep,chunk)
+   check(result.status==='ok'&&result.bytesWritten===chunk.length,'Incomplete transfer. Check cutter before retrying.')
+  }}finally{await device.releaseInterface(num)}
+ }finally{await device.close()}
+}
+let layoutHTV=null,usbTarget=null,checkedUSB=false,busy=false,loadedFont='',fontSequence=0
+function drawHTV(){
+ let c=$('cloth'),g=c.getContext('2d'),w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2
+ if(!layoutHTV)return
+ let j=layoutHTV,k=Math.min(w/j.width,h/j.height)
+ g.translate((w-k*j.width)/2,(h-k*j.height)/2);g.scale(k,k)
+ g.fillStyle='white';g.fillRect(0,0,j.width,j.height)
+ g.strokeStyle='#006657';g.lineWidth=2/k
+ for(let p of j.paths){g.beginPath();for(let q of p)g.lineTo(...q);g.closePath();g.stroke()}
+}
+function buttons(){
+ $('svgOut').disabled=$('pltOut').disabled=!layoutHTV
+ $('pickUSB').disabled=busy;$('probeUSB').disabled=busy||!usbTarget
+ $('cutUSB').disabled=busy||!usbTarget||!checkedUSB||!layoutHTV||!$('verified').checked
+}
+function resetHTV(){
+ $('verified').checked=false;layoutHTV=null;$('measure').textContent='';$('summary').textContent='Build a new preview to apply your changes.';buttons();drawHTV()
+}
+$('htv').oninput=e=>{if(e.target.id==='verified')buttons();else resetHTV()}
+$('fontFile').onchange=async()=>{
+ let f=$('fontFile').files[0],n=++fontSequence;resetHTV()
+ if(!f)return
+ try{
+ let face=await new FontFace('Team'+n,await f.arrayBuffer()).load()
+ if(n!==fontSequence)return
+ document.fonts.add(face);loadedFont=face.family
+ $('family').add(new Option(f.name,loadedFont));$('family').value=loadedFont;$('heavy').checked=false;resetHTV()
+ }catch(e){$('summary').textContent='Could not load font. Choose another font.'}
+}
+$('generate').onclick=()=>{
+ resetHTV()
+ try{
+ let [nh,nw,dh,dw,roll,gap]=['nh','nw','dh','dw','roll','space'].map(val)
+ check([nh,nw,dh,dw,roll,gap].every(v=>v>0&&v<=60)&&gap>=.05,'Check all dimensions and gap.')
+ let raw=$('roster').value.split(/\r?\n/).filter(s=>s.trim())
+ check(raw.length&&raw.length<=60,'Enter 1–60 rows.')
+ let face=$('family').value,font=($('heavy').checked?'bold ':'')+'400px '+(face==='sans-serif'?face:'"'+face+'"')
+ let items=[]
+ for(let line of raw){
+ let parts=line.split(/[\t,]/)
+ check(parts.length<=2,'Use one name and one number per line.')
+ parts.forEach((s,i)=>{
+ s=s.trim();if(!s)return
+ check(s.length<=32,'Limit each item to 32 characters.')
+ let number=i===1||/^\d+$/.test(s)
+ items.push(lettering($('caps').checked?s.toUpperCase():s,number?dh:nh,number?dw:nw,font,$('fit').value==='compress'))
+ })
+ }
+ let j=layoutHTV=htvPlan(items,roll,gap,$('reverse').checked,$('boxes').checked)
+ $('summary').textContent=items.length+' items • '+j.width.toFixed(2)+' × '+j.height.toFixed(2)+' in • '+($('reverse').checked?'Mirrored':'NOT mirrored')+' • '+j.paths.length+' paths'
+ $('measure').textContent=items.map(v=>v.text+'   '+v.w.toFixed(2)+' × '+v.h.toFixed(2)+' in').join('\n')
+ drawHTV();buttons()
+ }catch(e){$('summary').textContent=e.message}
+}
+$('svgOut').onclick=()=>{
+ let {width,height,paths}=layoutHTV
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+width+'in" height="'+height+'in" viewBox="0 0 '+width+' '+height+'">'+paths.map(p=>'<path fill="none" stroke="black" stroke-width=".003" d="M'+p.map(q=>q.map(v=>v.toFixed(5)).join(' ')).join(' L')+' Z"/>').join('')+'</svg>'
+ stem='HTV-'+Date.now();download('svg',svg,'image/svg+xml');refresh()
+}
+$('pltOut').onclick=()=>{stem='HTV-'+Date.now();download('plt',vinyl(layoutHTV),'application/octet-stream');refresh()}
+$('pickUSB').onclick=async()=>{
+ usbTarget=null;checkedUSB=false;$('verified').checked=false;buttons()
+ try{
+ check(navigator.usb,'Use Chrome on the Mac connected to the MH200.')
+ let device=await navigator.usb.requestDevice({filters:[{classCode:7},{classCode:255}]})
+ check(/MH[\s_-]*200\b/i.test(device.productName||''),'USB model does not explicitly identify as MH200. Output blocked.')
+ usbEndpoint(device);usbTarget=device;$('usbStatus').textContent='MH200 selected. No bytes sent.';buttons()
+ }catch(e){$('usbStatus').textContent=e.message}
+}
+async function runUSB(test){
+ if(busy||!usbTarget||(!test&&$('cutUSB').disabled))return
+ let j=test?{width:1.5,height:1.5,paths:[[[.25,.25],[1.25,.25],[1.25,1.25],[.25,1.25],[.25,.25]]]}:layoutHTV
+ if(!confirm(test?'Blade holder removed and carriage clear? Send a 1 inch motion test to MH200?':'Send this cut to the MH200 now? '+$('summary').textContent+' Check loaded material, origin and clearance.'))return
+ busy=true;buttons()
+ try{await sendVinyl(usbTarget,j);checkedUSB=true;$('usbStatus').textContent='Bytes transferred. Verify movement and dimensions at the machine.'}
+ catch(e){checkedUSB=false;$('usbStatus').textContent='Stopped. '+e.message+' Inspect device before retrying.'}
+ finally{busy=false;$('verified').checked=false;buttons()}
+}
+$('probeUSB').onclick=()=>runUSB(true);$('cutUSB').onclick=()=>runUSB(false)
+
+buttons();initRoland()
 
 </script></html>
