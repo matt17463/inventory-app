@@ -1,3 +1,11 @@
+# Account saves • 0.6 • 2027-01-01
+
+## Decision log
+Use the same active admin, manager or operator account on both machines. Refresh My account to load versions. Styles omit roster rows. Saved reorders include them. Copy selected local saves individually. Local copies remain device-specific. Font binaries are excluded. Each account save is a new row, with owner and time supplied by Postgres. No automatic uploads.
+
+## Active backlog
+Owner insert/read/delete, denial of another identity and anonymous read denial verified in a rolled-back transaction. Verify both workstations with a non-customer sample. Roll back by reverting UI changes and revoking authenticated grants on team_studio_saves if necessary. Retain existing records.
+
 # Team Production Studio • 0.5 • 2027-01-01
 
 ## Decision log
