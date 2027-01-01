@@ -10,13 +10,13 @@ const mock=new Proxy({},{get:(o,k)=>o[k]||(()=>{})})
 const els={}
 for(const [,id] of html.matchAll(/id="?(\w+)/g))els[id]={style:{},clientWidth:600,clientHeight:500,getContext:()=>mock,selectedOptions:[{textContent:'test'}],value:'1',get valueAsNumber(){return +this.value}}
 for(const [id,value] of Object.entries({model:'MH200',mode:'new',pw:457.2,ph:762,c:5,r:8,w:72,g:3,x:0,y:0,shape:'rect'}))els[id].value=value
-const env=vm.createContext({TextDecoder,window:{},document:{getElementById:id=>els[id],createElement:()=>({getContext:()=>mock})}})
+const env=vm.createContext({TextEncoder,TextDecoder,window:{},document:{getElementById:id=>els[id],createElement:()=>({getContext:()=>mock})}})
 vm.runInContext(script,env)
 const run=s=>vm.runInContext(s,env)
 test('Work Hub launches a file-only studio without bundled customer paths',()=>{
  assert.match(work,/href="\/print-cut-studio\.html"/)
  assert.match(html,/const samples=\[\]/)
- assert.doesNotMatch(script,/navigator\.(serial|usb)|window\.print\(|XMLHttpRequest|fetch\(/)
+ assert.doesNotMatch(script,/navigator\.serial|window\.print\(|XMLHttpRequest|fetch\(/)
  assert.ok(core.includes('function readPLT'))
  assert.equal(run('job.paths.length'),40)
 })
@@ -61,4 +61,34 @@ test('transparency, interior cuts and expanded border',()=>{
  assert.equal(Math.max(...p.map(a=>a[0])),24)
  assert.equal(Math.min(...p.map(a=>a[1])),0)
  assert.throws(()=>env.bnPaths(new Uint8Array(1600),20,20,20,20,0,'trace',false))
+})
+
+test('HTV mirrors cut paths, rejects overflow and never emits ARMS or QR',()=>{
+ const items=[{w:2,h:1,paths:[[[0,0],[2,0],[0,1],[0,0]]]}]
+ const j=env.htvPlan(items,10,.2,true,true)
+ assert.equal(j.paths[0][0][0],2.4)
+ assert.equal(j.paths.length,2)
+ assert.throws(()=>env.htvPlan(items,2,.2,true,false))
+ assert.doesNotMatch(env.vinyl(j),/TC25|QR/)
+})
+test('USB output requires identification, test and review. No automatic retries',async()=>{
+ assert.ok(els.cutUSB.disabled)
+ assert.throws(()=>env.usbEndpoint({configurations:[]}))
+ let calls=[],dev={productName:'MH200',configurations:[{configurationValue:1,interfaces:[{interfaceNumber:0,alternates:[{alternateSetting:0,interfaceClass:255,endpoints:[{type:'bulk',direction:'out',endpointNumber:2}]}]}]}],
+ open(){},selectConfiguration(){},claimInterface(){},releaseInterface(){},close(){},transferOut(ep,b){calls.push(b);return {status:'ok',bytesWritten:b.length}}}
+ env.navigator={usb:{requestDevice:async()=>dev}}
+ await els.pickUSB.onclick()
+ assert.equal(calls.length,0)
+ assert.ok(els.cutUSB.disabled)
+ env.confirm=()=>false
+ await els.probeUSB.onclick()
+ assert.equal(calls.length,0)
+ env.confirm=()=>true
+ await els.probeUSB.onclick()
+ assert.equal(calls.length,1)
+ assert.ok(els.cutUSB.disabled)
+ dev.transferOut=()=>{calls.push(null);return {status:'stall'}}
+ await els.probeUSB.onclick()
+ assert.equal(calls.length,2)
+ assert.match(els.usbStatus.textContent,/Stopped/)
 })
