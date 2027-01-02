@@ -1,3 +1,4 @@
+import { shop } from './lib/storefront.mjs';
 import QuickBooksConnection from './QuickBooksConnection';
 import { lazy, Suspense, useContext } from 'react';
 import { EmployeeAccessContext } from './lib/employeeAccessContext';
@@ -132,7 +133,7 @@ function PublicLegalFooter() {
     <footer aria-label="Skilled Crafting legal information" style={{ textAlign: 'center', padding: '18px 24px 26px', fontSize: 13, color: '#526276', background: '#f8fafc' }}>
       <a href="/privacy-policy.html" style={{ marginRight: 18, textDecoration: 'underline' }}>Privacy Policy</a>
       <a href="/eula.html" style={{ marginRight: 18, textDecoration: 'underline' }}>End User License Agreement</a>
-      <a href="https://skilledcrafting.com/policies/" style={{ textDecoration: 'underline' }}>Order Policies</a>
+      <a href={shop.url+"/policies/"} style={{ textDecoration: 'underline' }}>Order Policies</a>
     </footer>
   );
 }
