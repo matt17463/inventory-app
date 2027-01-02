@@ -1,3 +1,4 @@
+import { examples, exampleUrl, guideFor, shop } from './lib/storefront.mjs';
 import { useState, useEffect } from "react";
 import { saveGrowthRecord } from "./lib/marketingApi";
 const sheets = [
@@ -614,7 +615,12 @@ Many products have no minimum. Discuss a group order or an online store. Leave q
                   )}
                 </>
               )}
-              <div className="paper">
+              {mode < sheets.length && title && <aside className="no-print">
+<p>{shop.name==="Skilled Crafting" ? "Private preview · Do not share with customers" : "Customer examples"}</p>
+<a href={exampleUrl(guideFor(title,segment))} target="_blank" rel="noopener noreferrer">View examples for {title} ↗</a>
+<details><summary>Browse all project examples</summary>
+{Object.entries(examples).map(([id,name])=><p key={id}><a href={exampleUrl(id)} target="_blank" rel="noopener noreferrer">{name} ↗</a></p>)}</details></aside>}
+<div className="paper">
                 <h2>{label}</h2>
                 {mode === priorityMode ? (
                   <>
