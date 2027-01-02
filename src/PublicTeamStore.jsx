@@ -1,3 +1,4 @@
+import { shop } from './lib/storefront.mjs';
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import './PublicTeamStore.css';
@@ -26,7 +27,7 @@ export default function PublicTeamStore(){
       <span>Skilled Crafting · Team & Group Stores</span>
     </div></header>
     {!store?<section className="sc-public-team-message"><h1>Team store</h1><p role="status">{message}</p>
-      <a href="https://skilledcrafting.com/">Return to Skilled Crafting</a>
+      <a href={shop.url}>Return to {shop.name}</a>
     </section>:<>
       <section className="sc-public-team-hero">
         <div className="sc-public-team-wrap">
